@@ -2,655 +2,262 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>MIRQAB CYBER | مرقاب سايبر</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRQAB CYBER - ADMIN</title>
 
 <style>
-:root{
-  --bg:#080d19;
-  --panel:#101a2c;
-  --panel2:#14223a;
-  --blue:#168cff;
-  --cyan:#39c6ff;
-  --text:#f4f8ff;
-  --muted:#91a4bf;
-  --border:#20334f;
-  --green:#32d69a;
-  --red:#ff6578;
-}
-
 *{box-sizing:border-box}
-
 body{
   margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  padding-bottom:85px;
+  background:#080d19;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:20px;
 }
-
-button,input,select{font:inherit}
-
-button{cursor:pointer}
-
 header{
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  background:#0b1424;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
+  background:#101a2c;
+  padding:20px;
+  border:1px solid #20334f;
+  border-radius:15px;
+  margin-bottom:20px;
 }
-
-.logo{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.logo span{color:var(--blue)}
-
-.login-btn{
-  background:var(--blue);
-  color:white;
-  border:0;
-  padding:10px 15px;
-  border-radius:12px;
-}
-
-.page{
-  display:none;
-  padding:20px 16px;
-  max-width:800px;
-  margin:auto;
-}
-
-.page.active{display:block}
-
-.hero{
-  background:linear-gradient(135deg,#102c50,#101a2c 70%);
-  border:1px solid #245083;
-  border-radius:22px;
-  padding:25px 20px;
-  margin-bottom:22px;
-}
-
-.hero h1{
-  font-size:27px;
-  margin:0 0 10px;
-}
-
-.hero h1 span{color:var(--cyan)}
-
-.hero p{
-  color:#b5c8e2;
-  line-height:1.8;
-  font-size:14px;
-}
-
-.badge{
-  display:inline-block;
-  background:#123b62;
-  color:#67caff;
-  padding:7px 12px;
-  border-radius:30px;
-  font-size:12px;
-  margin-bottom:13px;
-}
-
-.section-title{
-  font-size:19px;
-  margin:25px 0 14px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
+h1{font-size:21px}
+h1 span{color:#168cff}
 .card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:17px;
-  border-radius:17px;
-  min-width:0;
-}
-
-.card .icon{
-  font-size:27px;
-  margin-bottom:10px;
-}
-
-.card h3{
-  font-size:15px;
-  margin:0 0 7px;
-}
-
-.card p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin:0;
-}
-
-.action{
-  width:100%;
-  background:var(--blue);
-  color:white;
-  border:0;
-  padding:12px;
-  border-radius:11px;
-  margin-top:13px;
-}
-
-.secondary{
-  background:#1b2d48;
-  color:white;
-  border:1px solid var(--border);
-  padding:11px 15px;
-  border-radius:11px;
-}
-
-.tool-box{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
+  background:#101a2c;
   padding:18px;
+  border:1px solid #20334f;
+  border-radius:15px;
   margin-bottom:15px;
 }
-
-.tool-box h3{margin-top:0}
-
-.field{
+input,select{
   width:100%;
-  background:#080f1d;
+  padding:13px;
+  margin:7px 0;
+  background:#080d19;
   color:white;
   border:1px solid #29405f;
-  border-radius:11px;
-  padding:13px;
-  outline:none;
-  margin:8px 0;
-  direction:ltr;
-  text-align:left;
+  border-radius:9px;
 }
-
-.result{
-  margin-top:12px;
+button{
   padding:12px;
-  border-radius:10px;
-  background:#14243a;
-  color:var(--cyan);
-  font-size:13px;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-}
-
-.muted{color:var(--muted)}
-
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:72px;
-  background:#0b1424;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  z-index:20;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-
-.nav-btn{
-  background:none;
   border:0;
-  color:#8396b1;
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
+  border-radius:9px;
+  background:#168cff;
+  color:white;
+  cursor:pointer;
+  margin:5px 0;
 }
-
-.nav-btn span{font-size:21px}
-
-.nav-btn.active{color:var(--cyan)}
-
-.list-item{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-  margin-bottom:10px;
+.delete{background:#c7354d}
+.edit{background:#236caa}
+.product{
+  border:1px solid #29405f;
+  padding:13px;
+  border-radius:10px;
+  margin-top:10px;
 }
-
-footer{
-  text-align:center;
-  color:#71849e;
-  font-size:12px;
-  padding:25px 10px;
-}
-
-@media(min-width:650px){
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .page{padding-top:28px}
-}
+small{color:#91a4bf}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">MIRQAB <span>CYBER</span></div>
-  <button class="login-btn" onclick="showPage('account')">
-    تسجيل دخول
-  </button>
+  <h1>MIRQAB <span>CYBER</span></h1>
+  <p>ADMIN CONTROL PANEL</p>
+  <small>لوحة إدارة تجريبية</small>
 </header>
 
-<!-- الرئيسية -->
-<main id="home" class="page active">
+<div class="card">
+  <h3>إضافة منتج</h3>
 
-  <section class="hero">
-    <span class="badge">CYBER SECURITY PLATFORM</span>
-    <h1>مرحباً بك في <span>مرقاب سايبر</span></h1>
-    <p>
-      منصتك الرقمية للتعرف على أدوات الأمن السيبراني
-      واستخدام أدوات الفحص الأولية من مكان واحد.
-    </p>
-    <button class="action" onclick="showPage('categories')">
-      اكتشف الأدوات
-    </button>
-  </section>
+  <input id="name" placeholder="اسم المنتج">
+  <input id="description" placeholder="وصف المنتج">
+  <input id="price" type="number" min="0" step="0.01"
+  placeholder="السعر">
 
-  <h2 class="section-title">الأدوات المجانية</h2>
+  <select id="category">
+    <option value="أدوات الأمن السيبراني">أدوات الأمن السيبراني</option>
+    <option value="أدوات الشبكات">أدوات الشبكات</option>
+    <option value="أدوات الفحص">أدوات الفحص</option>
+    <option value="منتجات رقمية">منتجات رقمية</option>
+  </select>
 
-  <div class="grid">
-    <div class="card">
-      <div class="icon">🔗</div>
-      <h3>فحص صيغة الرابط</h3>
-      <p>التحقق من صحة تنسيق الرابط.</p>
-      <button class="action" onclick="showPage('url')">فتح الأداة</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌐</div>
-      <h3>فحص IP</h3>
-      <p>التحقق من تنسيق عنوان IPv4.</p>
-      <button class="action" onclick="showPage('ip')">فتح الأداة</button>
-    </div>
-
-    <div class="card">
-      <div class="icon">🔎</div>
-      <h3>فحص النطاق</h3>
-      <p>التحقق من صيغة اسم النطاق.</p>
-      <button class="action" onclick="showPage('domain')">فتح الأداة</button>
-    </div>
-  </div>
-
-  <h2 class="section-title">عن مرقاب سايبر</h2>
-  <div class="card">
-    <p>
-      هدفنا توفير أدوات تعليمية مبسطة تساعد المستخدم
-      على فهم أساسيات الأمن الرقمي.
-    </p>
-  </div>
-
-</main>
-
-<!-- الأقسام -->
-<section id="categories" class="page">
-  <h2 class="section-title">الأقسام</h2>
-
-  <div class="grid">
-    <div class="card" onclick="showPage('url')">
-      <div class="icon">🔗</div>
-      <h3>تحليل الروابط</h3>
-      <p>أدوات التحقق الأولي من الروابط.</p>
-    </div>
-
-    <div class="card" onclick="showPage('ip')">
-      <div class="icon">🌐</div>
-      <h3>أدوات IP</h3>
-      <p>التحقق من تنسيق عناوين الشبكة.</p>
-    </div>
-
-    <div class="card" onclick="showPage('domain')">
-      <div class="icon">🖥️</div>
-      <h3>النطاقات</h3>
-      <p>التحقق من تنسيق أسماء النطاقات.</p>
-    </div>
-  </div>
-</section>
-
-<!-- البحث -->
-<section id="search" class="page">
-  <h2 class="section-title">البحث عن أداة</h2>
-
-  <input class="field" id="searchInput"
-  placeholder="اكتب اسم الأداة..." dir="auto"
-  oninput="searchTools()">
-
-  <div id="searchResults"></div>
-</section>
-
-<!-- السلة -->
-<section id="cart" class="page">
-  <h2 class="section-title">سلة المشتريات</h2>
-  <div id="cartContent" class="card">
-    <p class="muted">سلتك فارغة حالياً.</p>
-  </div>
-  <p class="muted">
-    السلة تجريبية، ولا يوجد دفع حقيقي في هذه النسخة.
-  </p>
-</section>
-
-<!-- الحساب -->
-<section id="account" class="page">
-  <h2 class="section-title">حسابك</h2>
-
-  <div class="tool-box">
-    <h3>تسجيل دخول تجريبي</h3>
-    <p class="muted">
-      هذه واجهة تجريبية فقط، ولا تنشئ حساباً حقيقياً.
-    </p>
-
-    <input class="field" id="demoName"
-    placeholder="اسم تجريبي" dir="auto">
-
-    <button class="action" onclick="demoLogin()">
-      متابعة تجريبية
-    </button>
-
-    <div id="accountResult"></div>
-  </div>
-
-  <div class="tool-box">
-    <h3>إعدادات العرض</h3>
-    <label>العملة:</label>
-    <select class="field" id="currency" onchange="changeCurrency()">
-      <option value="SAR">SAR - ريال سعودي</option>
-      <option value="USD">USD - دولار أمريكي</option>
-      <option value="EUR">EUR - يورو</option>
-    </select>
-    <p class="muted">اختيار العملة للعرض التجريبي فقط.</p>
-  </div>
-</section>
-
-<!-- أداة الرابط -->
-<section id="url" class="page">
-  <h2 class="section-title">🔗 فحص صيغة الرابط</h2>
-
-  <div class="tool-box">
-    <p class="muted">
-      أدخل رابطاً للتحقق من تنسيقه فقط.
-    </p>
-
-    <input class="field" id="urlInput"
-    placeholder="https://example.com">
-
-    <button class="action" onclick="checkURL()">فحص الرابط</button>
-    <div id="urlResult"></div>
-  </div>
-</section>
-
-<!-- أداة IP -->
-<section id="ip" class="page">
-  <h2 class="section-title">🌐 فحص عنوان IP</h2>
-
-  <div class="tool-box">
-    <p class="muted">
-      أداة للتحقق من تنسيق عنوان IPv4.
-    </p>
-
-    <input class="field" id="ipInput"
-    placeholder="192.168.1.1">
-
-    <button class="action" onclick="checkIP()">فحص العنوان</button>
-    <div id="ipResult"></div>
-  </div>
-</section>
-
-<!-- أداة النطاق -->
-<section id="domain" class="page">
-  <h2 class="section-title">🖥️ فحص النطاق</h2>
-
-  <div class="tool-box">
-    <p class="muted">
-      تحقق من تنسيق اسم النطاق.
-    </p>
-
-    <input class="field" id="domainInput"
-    placeholder="example.com">
-
-    <button class="action" onclick="checkDomain()">فحص النطاق</button>
-    <div id="domainResult"></div>
-  </div>
-</section>
-
-<footer>
-  MIRQAB CYBER © 2026
-  <br>
-  منصة تعليمية للأدوات الرقمية
-</footer>
-
-<!-- شريط التنقل -->
-<nav class="bottom-nav">
-
-  <button class="nav-btn active" data-page="home"
-  onclick="showPage('home')">
-    <span>⌂</span>
-    الرئيسية
+  <button onclick="saveProduct()">حفظ المنتج</button>
+  <button onclick="cancelEdit()" style="background:#46546a">
+    إلغاء التعديل
   </button>
+</div>
 
-  <button class="nav-btn" data-page="categories"
-  onclick="showPage('categories')">
-    <span>▦</span>
-    الأقسام
+<div class="card">
+  <h3>المنتجات</h3>
+  <div id="products"></div>
+</div>
+
+<div class="card">
+  <h3>إدارة البيانات</h3>
+  <button onclick="exportData()">تصدير نسخة احتياطية</button>
+  <button class="delete" onclick="clearProducts()">
+    حذف جميع المنتجات
   </button>
-
-  <button class="nav-btn" data-page="cart"
-  onclick="showPage('cart')">
-    <span>🛒</span>
-    السلة
-  </button>
-
-  <button class="nav-btn" data-page="account"
-  onclick="showPage('account')">
-    <span>♙</span>
-    حسابك
-  </button>
-
-  <button class="nav-btn" data-page="search"
-  onclick="showPage('search')">
-    <span>⌕</span>
-    بحث
-  </button>
-
-</nav>
+  <input type="file" id="importFile" accept=".json">
+  <button onclick="importData()">استيراد نسخة احتياطية</button>
+</div>
 
 <script>
+const KEY="mirqab_admin_products";
 
-// التنقل بين الصفحات
-function showPage(pageId){
+let products=JSON.parse(localStorage.getItem(KEY)||"[]");
+let editingId=null;
 
-  document.querySelectorAll('.page').forEach(page=>{
-    page.classList.remove('active');
-  });
-
-  const target=document.getElementById(pageId);
-
-  if(target) target.classList.add('active');
-
-  document.querySelectorAll('.nav-btn').forEach(btn=>{
-    btn.classList.toggle(
-      'active',
-      btn.dataset.page===pageId
-    );
-  });
-
-  window.scrollTo({top:0,behavior:'smooth'});
-
-  if(pageId==='cart') renderCart();
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(products));
+  render();
 }
 
-// فحص تنسيق الرابط
-function checkURL(){
+function saveProduct(){
 
-  const value=document.getElementById('urlInput').value.trim();
-  const result=document.getElementById('urlResult');
+  const name=document.getElementById("name").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const price=Number(document.getElementById("price").value);
+  const category=document.getElementById("category").value;
 
-  try{
-
-    const parsed=new URL(value);
-
-    if(!['http:','https:'].includes(parsed.protocol)){
-      throw new Error();
-    }
-
-    result.className='result';
-    result.textContent=
-      'التنسيق صحيح. البروتوكول: '+parsed.protocol+
-      ' — النطاق: '+parsed.hostname+
-      '. هذا لا يؤكد أن الرابط آمن.';
-
-  }catch(error){
-
-    result.className='result';
-    result.textContent='صيغة الرابط غير صحيحة. استخدم رابطاً يبدأ بـ https:// أو http://';
-
+  if(!name || !description || !Number.isFinite(price) || price<0){
+    alert("أكمل بيانات المنتج وتأكد من السعر.");
+    return;
   }
+
+  if(editingId!==null){
+    products=products.map(p=>p.id===editingId
+      ? {...p,name,description,price,category}
+      : p);
+  }else{
+    products.push({
+      id:Date.now(),
+      name,description,price,category
+    });
+  }
+
+  clearForm();
+  persist();
 }
 
-// فحص IPv4
-function checkIP(){
+function render(){
 
-  const value=document.getElementById('ipInput').value.trim();
-  const result=document.getElementById('ipResult');
+  const box=document.getElementById("products");
+  box.innerHTML="";
 
-  const parts=value.split('.');
+  if(products.length===0){
+    box.textContent="لا توجد منتجات حتى الآن.";
+    return;
+  }
 
-  const valid=parts.length===4 && parts.every(part=>{
-    return /^\d{1,3}$/.test(part) &&
-    Number(part)>=0 &&
-    Number(part)<=255;
+  products.forEach(p=>{
+
+    const item=document.createElement("div");
+    item.className="product";
+
+    const title=document.createElement("h3");
+    title.textContent=p.name;
+
+    const desc=document.createElement("p");
+    desc.textContent=p.description;
+
+    const details=document.createElement("small");
+    details.textContent=
+      p.category+" | "+p.price+" SAR";
+
+    const edit=document.createElement("button");
+    edit.className="edit";
+    edit.textContent="تعديل";
+    edit.onclick=()=>editProduct(p.id);
+
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="حذف";
+    del.onclick=()=>deleteProduct(p.id);
+
+    item.append(title,desc,details,document.createElement("br"),edit,del);
+    box.appendChild(item);
   });
-
-  result.className='result';
-  result.textContent=valid
-    ? 'تنسيق IPv4 صحيح: '+value
-    : 'تنسيق عنوان IPv4 غير صحيح.';
-
 }
 
-// فحص النطاق
-function checkDomain(){
+function editProduct(id){
 
-  const value=document.getElementById('domainInput').value.trim();
-  const result=document.getElementById('domainResult');
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
 
-  const domain=value.replace(/\.$/,'');
+  editingId=id;
+  document.getElementById("name").value=p.name;
+  document.getElementById("description").value=p.description;
+  document.getElementById("price").value=p.price;
+  document.getElementById("category").value=p.category;
 
-  const valid=
-    domain.length<=253 &&
-    /^(?=.{1,253}$)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/.test(domain);
-
-  result.className='result';
-  result.textContent=valid
-    ? 'صيغة اسم النطاق صحيحة: '+domain
-    : 'صيغة اسم النطاق غير صحيحة.';
-
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// البحث
-const toolsList=[
-  {name:'فحص صيغة الرابط',page:'url',description:'التحقق من تنسيق الرابط'},
-  {name:'فحص IP',page:'ip',description:'التحقق من تنسيق IPv4'},
-  {name:'فحص النطاق',page:'domain',description:'التحقق من اسم النطاق'}
-];
-
-function searchTools(){
-
-  const query=document.getElementById('searchInput').value.trim();
-  const results=document.getElementById('searchResults');
-
-  results.innerHTML='';
-
-  toolsList.filter(tool=>
-    tool.name.includes(query)
-  ).forEach(tool=>{
-
-    const item=document.createElement('div');
-    item.className='list-item';
-
-    const title=document.createElement('strong');
-    title.textContent=tool.name;
-
-    const desc=document.createElement('p');
-    desc.className='muted';
-    desc.textContent=tool.description;
-
-    const button=document.createElement('button');
-    button.className='action';
-    button.textContent='فتح الأداة';
-    button.onclick=()=>showPage(tool.page);
-
-    item.append(title,desc,button);
-    results.appendChild(item);
-
-  });
-
+function deleteProduct(id){
+  if(!confirm("هل تريد حذف هذا المنتج؟"))return;
+  products=products.filter(p=>p.id!==id);
+  persist();
 }
 
-// حساب تجريبي
-function demoLogin(){
-
-  const name=document.getElementById('demoName').value.trim();
-  const result=document.getElementById('accountResult');
-
-  result.className='result';
-
-  result.textContent=name
-    ? 'مرحباً '+name+'، هذه جلسة تجريبية فقط.'
-    : 'اكتب اسماً تجريبياً أولاً.';
-
+function clearForm(){
+  editingId=null;
+  document.getElementById("name").value="";
+  document.getElementById("description").value="";
+  document.getElementById("price").value="";
 }
 
-// تغيير العملة
-function changeCurrency(){
-
-  const currency=document.getElementById('currency').value;
-
-  localStorage.setItem('mirqab_currency',currency);
+function cancelEdit(){
+  clearForm();
 }
 
-// السلة التجريبية
-function renderCart(){
-
-  const cart=document.getElementById('cartContent');
-
-  cart.innerHTML='';
-
-  const message=document.createElement('p');
-  message.className='muted';
-  message.textContent='لا توجد منتجات في السلة حالياً.';
-
-  cart.appendChild(message);
-
+function clearProducts(){
+  if(!confirm("تأكيد حذف جميع المنتجات؟"))return;
+  products=[];
+  persist();
 }
 
-const savedCurrency=localStorage.getItem('mirqab_currency');
+function exportData(){
 
-if(savedCurrency){
-  document.getElementById('currency').value=savedCurrency;
+  const blob=new Blob(
+    [JSON.stringify(products,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="mirqab-products.json";
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
+function importData(){
+
+  const file=document.getElementById("importFile").files[0];
+  if(!file)return alert("اختر ملف النسخة الاحتياطية.");
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!Array.isArray(data))throw new Error();
+
+      products=data;
+      persist();
+      alert("تم استيراد البيانات.");
+    }catch{
+      alert("الملف غير صالح.");
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+render();
 </script>
 
 </body>
