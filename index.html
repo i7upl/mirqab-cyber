@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="MIRQAB CYBER - Digital Security Store">
+<title>MIRQAB CYBER</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d19;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #0c1424;
+    border-bottom: 1px solid #172d4c;
+}
+
+.logo {
+    color: #278cff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: #c8d5e8;
+    text-decoration: none;
+}
+
+select {
+    background: #111d31;
+    color: white;
+    padding: 10px;
+    border: 1px solid #28518a;
+    border-radius: 8px;
+}
+
+.hero {
+    text-align: center;
+    padding: 95px 20px;
+    background: radial-gradient(circle, #102d60, #080d19 70%);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #278cff;
+}
+
+.hero p {
+    color: #a9bad1;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.primary {
+    background: #1678ed;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.section {
+    padding: 55px 7%;
+}
+
+.section h2 {
+    margin-bottom: 28px;
+    color: #66aaff;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #101a2b;
+    border: 1px solid #1e3556;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #a9bad1;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.price {
+    color: #55a5ff;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+footer {
+    background: #0c1424;
+    text-align: center;
+    padding: 30px;
+    color: #8093ad;
+    border-top: 1px solid #1e3556;
+}
+
+#cartCount {
+    color: #66aaff;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MIRQAB CYBER</div>
+
+    <nav>
+        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#store" data-ar="المتجر" data-en="Store">المتجر</a>
+        <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+        <span>🛒 <span id="cartCount">0</span></span>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>
+        <span>MIRQAB</span> CYBER
+    </h1>
+
+    <p id="subtitle">
+        عالمك الرقمي يبدأ من هنا
+    </p>
+
+    <button class="primary" onclick="document.getElementById('store').scrollIntoView()"
+    id="shopButton">
+        استكشف المتجر
+    </button>
+</section>
+
+<section class="section" id="store">
+    <h2 id="storeTitle">منتجاتنا الرقمية</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <h3>URL SECURITY</h3>
+            <p class="description"
+            data-ar="أداة تجريبية لفحص سمعة الروابط."
+            data-en="A demo tool for checking URL reputation.">
+            أداة تجريبية لفحص سمعة الروابط.
+            </p>
+            <div class="price">15 SAR</div>
+            <button class="primary" onclick="addCart()"
+            data-ar="أضف للسلة" data-en="Add to Cart">
+            أضف للسلة</button>
+        </div>
+
+        <div class="card">
+            <h3>IP ANALYZER</h3>
+            <p class="description"
+            data-ar="أداة تجريبية لعرض معلومات IP العامة."
+            data-en="A demo tool for public IP information.">
+            أداة تجريبية لعرض معلومات IP العامة.
+            </p>
+            <div class="price">20 SAR</div>
+            <button class="primary" onclick="addCart()"
+            data-ar="أضف للسلة" data-en="Add to Cart">
+            أضف للسلة</button>
+        </div>
+
+        <div class="card">
+            <h3>DNS ANALYZER</h3>
+            <p class="description"
+            data-ar="أداة تجريبية لتحليل سجلات DNS."
+            data-en="A demo tool for DNS record analysis.">
+            أداة تجريبية لتحليل سجلات DNS.
+            </p>
+            <div class="price">25 SAR</div>
+            <button class="primary" onclick="addCart()"
+            data-ar="أضف للسلة" data-en="Add to Cart">
+            أضف للسلة</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2 id="aboutTitle">عن MIRQAB CYBER</h2>
+    <p id="aboutText" style="color:#a9bad1;line-height:2">
+        منصة رقمية تهتم بالأمن السيبراني والأدوات التقنية والمنتجات الرقمية.
+    </p>
+</section>
+
+<footer>
+    © 2026 MIRQAB CYBER
+    <br><br>
+    SECURE YOUR DIGITAL WORLD
+</footer>
+
+<script>
+let cart = 0;
+
+function addCart() {
+    cart++;
+    document.getElementById("cartCount").textContent = cart;
+}
+
+function changeLanguage() {
+    const lang = document.getElementById("language").value;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-ar]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + lang);
+    });
+
+    document.getElementById("subtitle").textContent =
+        lang === "ar"
+        ? "عالمك الرقمي يبدأ من هنا"
+        : "Your Digital World Starts Here";
+
+    document.getElementById("shopButton").textContent =
+        lang === "ar" ? "استكشف المتجر" : "Explore Store";
+
+    document.getElementById("storeTitle").textContent =
+        lang === "ar" ? "منتجاتنا الرقمية" : "Digital Products";
+
+    document.getElementById("aboutTitle").textContent =
+        lang === "ar" ? "عن MIRQAB CYBER" : "About MIRQAB CYBER";
+
+    document.getElementById("aboutText").textContent =
+        lang === "ar"
+        ? "منصة رقمية تهتم بالأمن السيبراني والأدوات التقنية والمنتجات الرقمية."
+        : "A digital platform focused on cybersecurity, technical tools and digital products.";
+}
+</script>
+
+</body>
+</html>
